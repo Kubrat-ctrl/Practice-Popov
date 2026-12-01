@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\CategoryFilmController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FilmController;
+use App\Http\Controllers\Admin\RatingFilmController;
+use App\Http\Controllers\Admin\ReviewFilmController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Все маршруты имеют префикс /admin (см. RouteServiceProvider)
@@ -27,5 +30,18 @@ Route::middleware('auth:admin')->group(function () {
         // Жанры фильма: /admin/films/{film}/categories (admin.films.categories.*)
         Route::resource('films.categories', CategoryFilmController::class)
             ->only(['index', 'create', 'store', 'destroy']);
+
+        // Пользователи: список (активные / удалённые), удаление, восстановление
+        Route::resource('users', UserController::class)->only(['index', 'destroy']);
+        Route::patch('users/{id}/restore', [UserController::class, 'restore'])->name('users.restore');
+
+        // Отзывы: все отзывы и отзывы выбранного фильма
+        Route::get('films/{film}/reviews', [ReviewFilmController::class, 'index'])->name('films.reviews.index');
+        Route::resource('reviews', ReviewFilmController::class)->only(['index', 'destroy']);
+        Route::patch('reviews/{review}/approved', [ReviewFilmController::class, 'approved'])->name('reviews.approved');
+
+        // Оценки: все оценки и оценки выбранного фильма
+        Route::get('films/{film}/ratings', [RatingFilmController::class, 'index'])->name('films.ratings.index');
+        Route::resource('ratings', RatingFilmController::class)->only(['index', 'destroy']);
     });
 });

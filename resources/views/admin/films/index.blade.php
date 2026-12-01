@@ -49,7 +49,7 @@
                     <th>Год</th>
                     <th>Длит., мин</th>
                     <th>Возраст</th>
-                    <th style="width: 200px">Действия</th>
+                    <th style="width: 280px">Действия</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -69,6 +69,10 @@
                         <td>{{ $film->duration }}</td>
                         <td>{{ $film->age }}+</td>
                         <td>
+                            <a href="{{ route('admin.films.reviews.index', $film) }}" class="btn btn-sm btn-warning"
+                               title="Отзывы"><i class="fas fa-comments"></i></a>
+                            <a href="{{ route('admin.films.ratings.index', $film) }}" class="btn btn-sm btn-success"
+                               title="Оценки"><i class="fas fa-star"></i></a>
                             <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-sm btn-secondary"
                                title="Жанры фильма"><i class="fas fa-tags"></i></a>
                             <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-sm btn-info"
